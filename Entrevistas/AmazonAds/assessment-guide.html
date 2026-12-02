@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon Assessment — Guia de Preparação</title>
+<style>
+  :root {
+    --amz: #FF9900;
+    --amz-dk: #C45500;
+    --ink: #111;
+    --sub: #444;
+    --lite: #777;
+    --bdr: #ddd;
+    --bg-lp: #FFF8EE;
+    --bg-tip: #F0F7FF;
+    --bg-warn: #FFF8E1;
+    --grn: #1a7f37;
+    --bg-grn: #f0faf3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* ── header ── */
+  .cover {
+    border-bottom: 3px solid var(--amz);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: -.3px;
+  }
+  .cover .sub {
+    font-size: 13px;
+    color: var(--sub);
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .cover .meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--lite);
+    font-family: sans-serif;
+  }
+  .cover .meta span strong { color: var(--ink); }
+
+  /* ── sections ── */
+  h2 {
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--bdr);
+    padding-bottom: 4px;
+    margin: 24px 0 12px;
+    font-family: sans-serif;
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 14px 0 6px;
+    font-family: sans-serif;
+    color: var(--amz-dk);
+  }
+
+  p { margin-bottom: 8px; }
+
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+
+  /* ── boxes ── */
+  .box {
+    border-left: 3px solid var(--amz);
+    background: var(--bg-lp);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .box.tip {
+    border-color: #0066cc;
+    background: var(--bg-tip);
+  }
+  .box.warn {
+    border-color: #e65100;
+    background: var(--bg-warn);
+  }
+  .box.ok {
+    border-color: var(--grn);
+    background: var(--bg-grn);
+  }
+  .box strong { display: block; margin-bottom: 4px; font-family: sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ── LP grid ── */
+  .lp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .lp-pill {
+    border: 1px solid var(--amz);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-family: sans-serif;
+  }
+  .lp-pill .name { font-weight: bold; color: var(--amz-dk); }
+  .lp-pill .hint { color: var(--sub); margin-top: 2px; }
+
+  /* ── scenario cards ── */
+  .scenario {
+    border: 1px solid var(--bdr);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .scenario .tag {
+    display: inline-block;
+    background: var(--amz);
+    color: #fff;
+    font-size: 10px;
+    font-family: sans-serif;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .scenario .q { font-weight: bold; margin-bottom: 6px; }
+  .scenario .resp { font-size: 12px; color: var(--sub); }
+  .scenario .resp strong { color: var(--amz-dk); }
+
+  /* ── checklist ── */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li { padding: 4px 0; padding-left: 22px; position: relative; }
+  .check-list li::before { content: '☐'; position: absolute; left: 0; color: var(--amz); }
+
+  /* ── table ── */
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  th { background: var(--amz); color: #fff; padding: 6px 10px; text-align: left; font-family: sans-serif; }
+  td { border: 1px solid var(--bdr); padding: 6px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* ── footer ── */
+  .footer {
+    margin-top: 32px;
+    border-top: 1px solid var(--bdr);
+    padding-top: 10px;
+    font-size: 11px;
+    color: var(--lite);
+    font-family: sans-serif;
+    text-align: center;
+  }
+
+  /* ── print ── */
+  @media print {
+    body { padding: 16px; font-size: 11px; }
+    h2 { margin-top: 18px; }
+    .no-print { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  @page { margin: 1.5cm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Amazon Work Simulation — Guia de Preparação</h1>
+  <p class="sub">Programmatic Solutions Consultant · Amazon Ads · São Paulo</p>
+  <div class="meta">
+    <span><strong>Duração total:</strong> ~70 min</span>
+    <span><strong>Seções:</strong> Work Simulation (50) · Work Styles (10) · Survey (1)</span>
+    <span><strong>Prep:</strong> Dec 2026</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     1. REGRAS DO JOGO
+════════════════════════════════════════════ -->
+<h2>1. O que a Amazon está medindo</h2>
+
+<p>Work Simulation <strong>não é teste técnico de ferramenta</strong>. Você não vai configurar uma tag, debugar uma discrepância no CM360 ou escrever SQL. É um teste de <strong>julgamento profissional</strong>: como você prioriza, se comunica, resolve conflitos e toma decisões alinhadas à cultura Amazon.</p>
+
+<div class="box warn">
+  <strong>⚠ Cuidado com a armadilha</strong>
+  Muitas respostas "corretas" do ponto de vista técnico são <em>erradas</em> pelo critério Amazon porque ignoram o cliente, delegam cedo demais ou evitam o conflito necessário. Pense sempre: o que um Amazonian com bom julgamento faria?
+</div>
+
+<p>Cada cenário é avaliado contra os <strong>Leadership Principles</strong>. A Amazon não diz qual LP está sendo testado em cada questão — você precisa reconhecer o padrão.</p>
+
+<!-- ═══════════════════════════════════════════
+     2. LPs MAIS PROVÁVEIS PARA PSC
+════════════════════════════════════════════ -->
+<h2>2. Leadership Principles — foco para PSC</h2>
+
+<p>O role de PSC é cliente-facing, consultivo e técnico. Os LPs mais ativados nesse contexto:</p>
+
+<div class="lp-grid">
+  <div class="lp-pill">
+    <div class="name">Customer Obsession</div>
+    <div class="hint">Sempre começa pelo cliente, não pelo produto. Dados internos validam, mas não substituem a necessidade real do cliente.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Dive Deep</div>
+    <div class="hint">Não aceita "parece certo". Vai até a causa raiz. Faz perguntas que outros não fazem.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Earn Trust</div>
+    <div class="hint">Fala a verdade mesmo quando é difícil. Reconhece erros. Não fica em cima do muro.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Deliver Results</div>
+    <div class="hint">Foco no que importa. Remove obstáculos. Não deixa imprecisão ou falta de resposta paralisar.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Invent &amp; Simplify</div>
+    <div class="hint">Encontra solução mesmo sem precedente. Simplifica processos desnecessariamente complexos.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Bias for Action</div>
+    <div class="hint">Age com as informações disponíveis. Não espera aprovação quando pode agir de forma reversível.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Have Backbone; Disagree &amp; Commit</div>
+    <div class="hint">Discorda com dados, não com emoção. Uma vez decidido, executa 100%.</div>
+  </div>
+  <div class="lp-pill">
+    <div class="name">Ownership</div>
+    <div class="hint">"Não é meu problema" não existe. Se viu o problema, é seu até ser resolvido ou escalado com contexto completo.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     3. TIPOS DE CENÁRIO
+════════════════════════════════════════════ -->
+<h2>3. Tipos de cenário e como responder</h2>
+
+<h3>Tipo A — Priorização de tarefas</h3>
+<p>Você recebe 4–6 tarefas e precisa ordenar ou escolher o que fazer primeiro. Geralmente inclui um prazo, um cliente e uma demanda interna competindo.</p>
+
+<div class="scenario">
+  <span class="tag">Exemplo</span>
+  <p class="q">Você tem uma reunião de status com cliente em 2h, um bug relatado por outro cliente, e um colega pedindo review de uma proposta. O que você prioriza?</p>
+  <p class="resp"><strong>Raciocínio Amazon:</strong> Bug com impacto direto no cliente ativo → contato imediato com o cliente afetado (Customer Obsession + Earn Trust). Depois confirma reunião. Review do colega, se não for bloqueante, pode ser reagendado — comunica isso com antecedência (Ownership + Deliver Results).</p>
+</div>
+
+<div class="box tip">
+  <strong>💡 Padrão de resposta</strong>
+  Prioridade = impacto no cliente > comprometimento já feito > tarefa interna nova. Quando tem que ceder algo, comunica logo e explica por quê.
+</div>
+
+<h3>Tipo B — Situação de conflito com cliente</h3>
+<p>Cliente insatisfeito, expectativa errada, entrega com problema. A Amazon quer ver: você escala rápido? Mente para ganhar tempo? Resolve sozinho?</p>
+
+<div class="scenario">
+  <span class="tag">Exemplo</span>
+  <p class="q">Um cliente diz que os resultados da campanha no Amazon DSP estão abaixo do projetado na proposta. Ele está considerando pausar o investimento.</p>
+  <p class="resp"><strong>Raciocínio Amazon:</strong> <em>Não</em> defende a proposta de cara. Primeiro: ouve, busca entender os números dele (Dive Deep). Segundo: vai aos dados internos para ver o que aconteceu de fato. Terceiro: volta com análise honesta — se foi erro de projeção, assume (Earn Trust). Propõe ajuste de estratégia com lógica, não desconto.</p>
+</div>
+
+<h3>Tipo C — Problema sem precedente / sem manual</h3>
+<p>Você não tem autoridade formal, o processo não está definido, ou é uma situação nova. A Amazon quer ver iniciativa e julgamento.</p>
+
+<div class="scenario">
+  <span class="tag">Exemplo</span>
+  <p class="q">Um cliente pede uma funcionalidade que o Amazon DSP ainda não tem. Ele diz que a concorrência já oferece. O que você faz?</p>
+  <p class="resp"><strong>Raciocínio Amazon:</strong> Não promete o que não existe (Earn Trust). Documenta o feedback de forma estruturada e encaminha para produto (Voice of Customer). Enquanto isso, busca solução alternativa dentro das ferramentas disponíveis (Invent &amp; Simplify). Mantém o cliente atualizado sobre o processo de feedback — sem prometer prazo que não controla.</p>
+</div>
+
+<h3>Tipo D — Decisão com informação incompleta</h3>
+<p>Você não tem todos os dados. A Amazon quer ver se você age racionalmente ou paralisa esperando certeza.</p>
+
+<div class="scenario">
+  <span class="tag">Exemplo</span>
+  <p class="q">Você precisa enviar uma recomendação de orçamento até amanhã, mas o relatório de performance ainda não está completo. O que você faz?</p>
+  <p class="resp"><strong>Raciocínio Amazon:</strong> Age com os dados disponíveis, documenta as premissas usadas, e sinaliza claramente o que ainda está pendente de validação (Bias for Action + Dive Deep). Não atrasa a entrega esperando dados perfeitos. Atualiza assim que tiver o dado completo.</p>
+</div>
+
+<h3>Tipo E — Comunicação difícil com stakeholder interno</h3>
+<p>Colega de outra área, seu manager, ou equipe de produto. Você discorda ou tem uma má notícia.</p>
+
+<div class="scenario">
+  <span class="tag">Exemplo</span>
+  <p class="q">Você percebe que uma proposta que seu colega enviou ao cliente contém uma afirmação incorreta sobre capacidades do produto. O colega é sênior.</p>
+  <p class="resp"><strong>Raciocínio Amazon:</strong> Vai direto ao colega de forma privada com os dados (Have Backbone). Não ignora porque é sênior. Não vai ao manager de cara — tenta resolver primeiro na horizontal. Se necessário, escala com contexto completo, não como denúncia, mas como bloqueio que precisa de decisão (Earn Trust + Ownership).</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     4. WORK STYLES QUESTIONNAIRE
+════════════════════════════════════════════ -->
+<h2>4. Work Styles Questionnaire — como responder</h2>
+
+<p>São afirmações do tipo "Prefiro trabalhar com dados antes de tomar decisões" e você responde numa escala de concordância. <strong>Não existe resposta neutra segura aqui</strong> — a Amazon quer ver perfil definido.</p>
+
+<div class="box ok">
+  <strong>✓ Perfil que a Amazon quer em PSC</strong>
+  <ul>
+    <li>Confortável tomando decisão com informação incompleta (Bias for Action)</li>
+    <li>Busca entender causa raiz antes de concluir (Dive Deep)</li>
+    <li>Prefere comunicação direta e clara, mesmo sendo difícil (Earn Trust)</li>
+    <li>Sente ownership pelos resultados do cliente, não só pelas suas tarefas (Customer Obsession)</li>
+    <li>Aprende rápido com novas ferramentas por conta própria (Invent &amp; Simplify)</li>
+  </ul>
+</div>
+
+<div class="box warn">
+  <strong>⚠ Evitar (soa como anti-LP)</strong>
+  <ul>
+    <li>"Prefiro sempre ter consenso antes de agir" — soa como falta de Bias for Action</li>
+    <li>"Evito conflito com colegas" — soa como falta de Have Backbone</li>
+    <li>"Prefiro seguir processos estabelecidos" — soa como anti-Invent &amp; Simplify</li>
+    <li>"Espero orientação clara antes de começar" — soa como anti-Ownership</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     5. DADOS E MATH
+════════════════════════════════════════════ -->
+<h2>5. Se tiver interpretação de dados</h2>
+
+<table>
+  <tr>
+    <th>Métrica</th>
+    <th>O que significa / quando importa</th>
+  </tr>
+  <tr>
+    <td><strong>ROAS</strong></td>
+    <td>Receita / Gasto em mídia. Referência Amazon DSP: 3–5x é baseline; e-commerce pode ser mais alto.</td>
+  </tr>
+  <tr>
+    <td><strong>CTR</strong></td>
+    <td>Cliques / Impressões. Display programático: 0,05–0,15% é normal. Alto CTR com baixa conversão = problema de landing page ou targeting.</td>
+  </tr>
+  <tr>
+    <td><strong>Viewability</strong></td>
+    <td>% de impressões efetivamente vistas. IAB mínimo: 50% px visíveis por 1s. Amazon DSP premium: &gt;70%.</td>
+  </tr>
+  <tr>
+    <td><strong>Frequency</strong></td>
+    <td>Impressões / Usuário únicos. Acima de 7–10 no mesmo período = fadiga criativa. CPM sobre com retorno diminuindo.</td>
+  </tr>
+  <tr>
+    <td><strong>CPM vs CPC vs CPA</strong></td>
+    <td>CPM = brand awareness (pago por mil impressões). CPC = tráfego. CPA = performance pura. Amazon DSP trabalha muito em CPM com otimização para resultado.</td>
+  </tr>
+</table>
+
+<div class="box tip">
+  <strong>💡 Se der conta para fazer</strong>
+  Não faça conta de cabeça se puder usar papel. Anote os números antes de calcular. Errar um decimal numa divisão pode inverter a resposta certa.
+</div>
+
+<!-- ═══════════════════════════════════════════
+     6. DIA DO TESTE
+════════════════════════════════════════════ -->
+<h2>6. Checklist — dia do assessment</h2>
+
+<ul class="check-list">
+  <li>Computador com carregador plugado</li>
+  <li>Conexão estável (preferência: cabo, não Wi-Fi)</li>
+  <li>Ambiente silencioso, sem interrupção pelos 70 minutos</li>
+  <li>Câmera e microfone funcionando (pode ter monitoramento)</li>
+  <li>Este guia impresso do lado — pode consultar antes de começar cada seção</li>
+  <li>Agua, café, banheiro — tudo antes de clicar em "Iniciar"</li>
+  <li>Fechar todas as outras abas antes de começar</li>
+  <li>Celular no silencioso</li>
+</ul>
+
+<div class="box warn">
+  <strong>⚠ Não faça isso durante o teste</strong>
+  Copiar / colar, print screen, navegar para outras abas, receber ajuda externa. O sistema detecta e a candidatura é desqualificada automaticamente.
+</div>
+
+<!-- ═══════════════════════════════════════════
+     7. MANTRA
+════════════════════════════════════════════ -->
+<h2>7. Regra de ouro para qualquer questão</h2>
+
+<p style="font-size:15px; font-weight:bold; text-align:center; padding: 16px; border: 2px solid var(--amz); border-radius: 6px; margin: 12px 0;">
+  "O que um Amazonian que se importa com o cliente e age com integridade faria?"
+</p>
+
+<p>Se duas respostas parecerem corretas: escolha a que coloca o cliente em primeiro lugar E que requer que você tome uma posição — não a que adia a decisão ou fica em cima do muro.</p>
+
+<div class="footer">
+  Preparado para: Felipe Lima · Programmatic Solutions Consultant, Amazon Ads · falssp.github.io/adops-interview-kit
+</div>
+
+</body>
+</html>
